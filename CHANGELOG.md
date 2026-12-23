@@ -16,13 +16,30 @@ de las fichas técnicas; fichas de Juventud) ·
 bloques de %) · 0.22.0 (fechas escritas como texto día/mes/año) ·
 0.24.0 (códigos con punto doble, BOM o espacio por punto) ·
 0.26.0 (exigencia de reporte por años con meta; CONSTANTE sin reporte exigible = 0) ·
-0.27.0 (fin efectivo según periodicidad; metas anteriores al inicio cuentan).
+0.27.0 (fin efectivo según periodicidad; metas anteriores al inicio cuentan) ·
+0.30.0 (la meta del período de un CONSTANTE es la meta del año).
 
 **Cambia alertas.** Igual que las anteriores, pero sobre las alertas de
 calidad (tipos, severidades o cuándo saltan) y no sobre las cifras:
 0.29.0 (tolerancia de pesos 0,1 pp; sobre ejecución Info / posible escala
 Advertencia; exigencia de reporte con fin efectivo y periodicidad del plan;
 reglas nuevas del plan, la serie y el cruce).
+
+## [0.30.0] — La meta de un CONSTANTE es la de su propio año (23-dic-2026)
+
+**Cambia cifras** de los CONSTANTE cuya meta cambia de un año a otro.
+
+- **`calc_meta_periodo`**: en CONSTANTE con meta distinta de 0, `MP = MV` en todos
+  los cortes. Antes interpolaba desde la meta del año anterior,
+  `MV₋₁ + (MV − MV₋₁)·f`: al pasar de 140.000 a 100.000 exigía 120.000 a junio;
+  ahora, 100.000. Es la regla del formato oficial 3.9 (columnas «Acumulada» y
+  «Aux meta del periodo») desde el 23-dic-2026.
+- Rige también cuando el año aún no exige reporte (anual a junio): la meta es la
+  del año, aunque el avance siga siendo el de la última vigencia que lo exigió.
+- Cambian MP, MA, PAV, PHV y TID de esos indicadores. PAF no cambia: divide por
+  la meta final. Tampoco cambian los años sin meta (sostienen el último nivel),
+  los CONSTANTE con la misma meta todos los años ni los demás tipos.
+- Pruebas: `tests/test_constante_meta_del_anio.py`.
 
 ## [0.29.1] — Unidades de las ponderaciones en los mensajes (1-nov-2026)
 

@@ -100,7 +100,7 @@ def test_meta_periodo_interpolada_no_suma():
     # (MV − MV_año_anterior) × mes/12 + MV_año_anterior
     assert calc_meta_periodo("CRECIENTE", 100, 40, 6) == pytest.approx(70)
     # sin meta del año anterior: MV × mes/12
-    assert calc_meta_periodo("CONSTANTE", 100, None, 6) == pytest.approx(50)
+    assert calc_meta_periodo("CONSTANTE", 100, None, 6) == pytest.approx(100)  # 0.30.0: la meta del año
     assert calc_meta_periodo("SUMA", 100, 40, 6) == pytest.approx(50)
 
 
