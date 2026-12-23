@@ -737,7 +737,7 @@ def _validar_discrepancia_pct(ind, politica, archivo):
 
     El cálculo replica el de la aplicación y depende del tipo de anualización.
     El denominador es la META DEL PERÍODO (MP), no la meta anual completa: MP
-    ya prorratea en SUMA, deja el nivel intacto en CONSTANTE e interpola la
+    ya prorratea en SUMA, es la meta del año en CONSTANTE e interpola la
     rampa en CRECIENTE/DECRECIENTE, así que cada tipo se compara contra lo que
     le corresponde al corte.
 

@@ -272,12 +272,21 @@ def calc_mes(trimestre: Any, periodicidad: Any = None, reportados=None) -> int:
 
 
 def calc_meta_periodo(tipo, meta_anual, meta_prev, mes) -> Optional[float]:
-    """Meta del período MP (§10.1; = JS getMetaPeriodo).
-    SUMA:  MV × mes/12 · otros: (MV − MV_año_anterior) × mes/12 + MV_año_anterior."""
+    """Meta del período MP (§10.1).
+    SUMA:  MV × mes/12 · CONSTANTE: MV ·
+    CRECIENTE/DECRECIENTE: (MV − MV_año_anterior) × mes/12 + MV_año_anterior.
+
+    Un CONSTANTE con meta en el año se mide contra esa meta desde el primer
+    corte: es el nivel que debe sostener ese año, no una rampa desde el del año
+    anterior (0.30.0; regla del formato oficial 3.9 desde el 23-dic-2026). Con
+    meta 0 conserva la fórmula anterior, igual que el formato."""
     if meta_anual is None:
         return None
-    if _tipo(tipo) == "SUMA":
+    t = _tipo(tipo)
+    if t == "SUMA":
         return meta_anual * mes / 12
+    if t == "CONSTANTE" and meta_anual != 0:
+        return meta_anual
     prev = meta_prev or 0.0
     return (meta_anual - prev) * (mes / 12) + prev
 
@@ -742,7 +751,7 @@ def metricas_corte(tipo, periodicidad, lb, segs_al_corte, segs_todos,
     # sobre-ejecución a un indicador que solo sostiene su nivel. Se toma la
     # última meta conocida; si el indicador no tiene historia (primer reporte
     # de su vida), el piso depende del tipo:
-    #   CONSTANTE             -> la meta ES el nivel: MP = MV, sin prorrateo.
+    #   CONSTANTE             -> la meta ES el nivel (MP = MV con o sin historia).
     #   CRECIENTE/DECRECIENTE -> se parte de la línea base.
     # SUMA no usa meta_prev (su MP es MV × mes/12).
     if t != "SUMA" and meta_prev is None:
